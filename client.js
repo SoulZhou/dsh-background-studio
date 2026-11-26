@@ -352,6 +352,19 @@ window.__ModuleLoader__.load({
       html[data-dsh-qbg="on"][data-dsh-qbg-glass="on"] [class*="sidebarCol"] {
         background-color: transparent !important;
       }
+      /* The fullscreen right panel has no background of its own: DSH's docked
+         panes paint themselves with --dsw-alias-bg-base, which the glass rule
+         above made transparent on #root. In push mode that is intentional (the
+         panel sits over the see-through shell), but in fullscreen the panel
+         covers the whole window, so a transparent base means the wallpaper
+         shows straight through the "page". Give the fullscreen panel an opaque
+         theme surface and restore the base token on it — same treatment the
+         body-level overlays already get, scoped to this one state so the normal
+         side panel keeps showing the background. */
+      html[data-dsh-qbg="on"][data-dsh-qbg-glass="on"] [data-sidebar-right-panel="fullscreen"] {
+        --dsw-alias-bg-base: var(--qbg-surface, #ffffff);
+        background-color: var(--qbg-surface, #ffffff) !important;
+      }
       /* Native <select> popups are painted by the browser, not by the page: the
          list takes its surface and its option text colours from the control's
          own computed color-scheme, while the option text still inherits the
